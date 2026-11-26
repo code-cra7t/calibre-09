@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #09080A;
+  --color-charcoal: #121114;
+  --color-graphite: #1B191E;
+  --color-ivory: #F4EFE6;
+  --color-stone: #A49E95;
+  --color-ash: #6C665E;
+  --color-champagne: #C8A86B;
+  --color-champagne-light: #E4CB98;
+  --color-lume: #3DF5D4;
+  --color-ruby: #C92A56;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #09080A;
+    color: #F4EFE6;
+    color-scheme: dark;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #09080A;
+    color: #F4EFE6;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(200, 168, 107, 0.3);
+    color: #F4EFE6;
+  }
+}
+
+/* Subtle atelier film grain */
+.atelier-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Soft luminous pulse for Super-LumiNova night chamber */
+@keyframes lumeBreathe {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.animate-lume-breathe {
+  animation: lumeBreathe 4.6s ease-in-out infinite;
+}
+
+/* Hotspot beacon pulse */
+@keyframes beaconPing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.animate-beacon {
+  animation: beaconPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Scroll cue descent */
+@keyframes scrollLine {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+.animate-scroll-line {
+  animation: scrollLine 2.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09080A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 168, 107, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 168, 107, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-lume-breathe,
+  .animate-beacon,
+  .animate-scroll-line {
+    animation: none !important;
+  }
+}
